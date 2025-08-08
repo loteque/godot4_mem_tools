@@ -137,4 +137,26 @@ class Buffer:
             Mode.FIFO: return _fifo_dump()
             Mode.LIFO: return _lifo_dump()
             _: printerr("not a recognized operation mode"); return _nav            
-    
+
+
+class Graph:
+
+    var data: Array[Graph]
+
+
+    func connect_node(to: Graph) -> bool:
+        if data.has(to): return false
+        data.append(to); return true
+
+
+    func disconnect_node(from: Graph) -> bool:
+        if not data.has(from): return false 
+        data.erase(from); return true
+
+
+    func dfs(node: Graph = self, visited: Array[Graph] = []) -> Array[Graph]:
+        if node not in visited:
+            visited.append(node)
+            for n in node.data:
+                dfs(n, visited)
+        return visited
